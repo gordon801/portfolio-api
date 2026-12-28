@@ -18,6 +18,19 @@ python3.12 -m venv .venv
 cd src && ../.venv/bin/python -m pytest ../tests
 ```
 
+## Deploy
+
+```sh
+sam build
+sam deploy --guided --profile personal
+```
+
+To stop all requests in an emergency:
+
+```sh
+aws lambda put-function-concurrency --function-name portfolio-api --reserved-concurrent-executions 0 --profile personal
+```
+
 ## Credits
 
 `tests/hamburger.jpg` is a public domain photo by TheDapperDan, from
