@@ -20,27 +20,16 @@ cd src && ../.venv/bin/python -m pytest ../tests
 
 ## Deploy
 
-Use a personal AWS profile. The first command must show the personal account.
-
 ```sh
-aws sts get-caller-identity --profile personal
 sam build
-sam deploy --guided --stack-name portfolio-api --region ap-southeast-2 --profile personal
+sam deploy --guided --profile personal
 ```
 
-SAM asks if it is OK that the routes have no authentication. Answer yes, because the demos are public. SAM prints
-the API URL at the end.
-
-API Gateway accepts 1 request per second on average, with bursts of 5. It rejects the rest with status 429.
-
-To stop all requests at once:
+To stop all requests in an emergency:
 
 ```sh
-aws lambda put-function-concurrency --function-name portfolio-api --reserved-concurrent-executions 0 \
-  --region ap-southeast-2 --profile personal
+aws lambda put-function-concurrency --function-name portfolio-api --reserved-concurrent-executions 0 --profile personal
 ```
-
-To start again, run `aws lambda delete-function-concurrency` with the same name, region and profile.
 
 ## Credits
 
