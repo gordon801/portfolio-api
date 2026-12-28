@@ -1,0 +1,39 @@
+AWSTemplateFormatVersion: "2010-09-09"
+Transform: AWS::Serverless-2016-10-31
+Resources:
+  HttpApi:
+    Type: AWS::Serverless::HttpApi
+    Properties:
+      DefaultRouteSettings:
+        ThrottlingRateLimit: 1
+        ThrottlingBurstLimit: 5
+      CorsConfiguration:
+        AllowOrigins: ["https://gordon801.github.io"]
+        AllowMethods: [POST]
+        AllowHeaders: [content-type]
+  Function:
+    Type: AWS::Serverless::Function
+    Properties:
+      FunctionName: portfolio-api
+      CodeUri: src/
+      Handler: app.handler
+      Runtime: python3.12
+      Architectures: [x86_64]
+      MemorySize: 2048
+      Timeout: 29
+      Events:
+        Classify:
+          Type: HttpApi
+          Properties:
+            ApiId: !Ref HttpApi
+            Method: POST
+            Path: /classify
+        Generate:
+          Type: HttpApi
+          Properties:
+            ApiId: !Ref HttpApi
+            Method: POST
+            Path: /generate
+Outputs:
+  Url:
+    Value: !Sub "https://${HttpApi}.execute-api.${AWS::Region}.amazonaws.com/"
