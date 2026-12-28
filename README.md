@@ -5,8 +5,10 @@ An AWS Lambda function that runs the models for the demos on https://gordon801.g
 | Request | Body | Answer |
 |---|---|---|
 | `POST /classify` | An image file | `[{"name": "hamburger", "score": 0.94}, ...]`, the best three |
+| `POST /generate` | None | `{"png": "<base64>"}`, a 256 x 256 grid of 16 paintings |
 
 The food model comes from [mobile-net-food-101](https://github.com/gordon801/mobile-net-food-101).
+The painting model comes from [impress-gan](https://github.com/gordon801/impress-gan).
 
 ## Run the tests
 
